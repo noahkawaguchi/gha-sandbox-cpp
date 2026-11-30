@@ -5,6 +5,7 @@ words = [
     "EOF",
     "Werror",
     "bugprone",
+    "clangd",
     "conanfile",
     "cppcoreguidelines",
     "cppstd",
@@ -18,5 +19,6 @@ words = [
     "nixpkgs",
     "nullopt",
     "pkgs",
+    "stdenv",
 ]
 ignore_paths = ["flake.lock"]
