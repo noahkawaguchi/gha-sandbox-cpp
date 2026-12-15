@@ -19,7 +19,7 @@ void print_sum(const int x, const int y) {
     x,
     y,
     math::checked_add(x, y)
-      .transform([](const int x) -> std::string { return std::to_string(x); })
+      .transform([](const int xx) -> std::string { return std::to_string(xx); })
       .value_or("nullopt")
   );
 }
