@@ -6,6 +6,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Additional compiler warnings for all targets defined here (not prebuilt dependencies whose headers
+# are included as system headers)
+add_compile_options(
+  -Wall
+  -Wextra
+  -Wpedantic
+  -Wconversion
+  -Wshadow-all
+  -Wold-style-cast
+  -Wimplicit-fallthrough
+  -Wextra-semi
+  -Wdocumentation
+)
+
 find_package(ZLIB REQUIRED)
 
 # Core library (shared between main executable and tests)
@@ -21,7 +35,7 @@ target_link_libraries(sandbox PRIVATE my_math_lib)
 
 # Build tests
 find_package(Catch2 3 REQUIRED)
-add_executable(my_math_tests tests/test_math.cpp)
+add_executable(my_math_tests tests/math_test.cpp)
 target_link_libraries(my_math_tests PRIVATE my_math_lib Catch2::Catch2WithMain)
 
 # Integrate with CTest
