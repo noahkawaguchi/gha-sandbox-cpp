@@ -21,7 +21,7 @@ target_link_libraries(sandbox PRIVATE my_math_lib)
 
 # Build tests
 find_package(Catch2 3 REQUIRED)
-add_executable(my_math_tests tests/test_math.cpp)
+add_executable(my_math_tests tests/math_test.cpp)
 target_link_libraries(my_math_tests PRIVATE my_math_lib Catch2::Catch2WithMain)
 
 # Integrate with CTest
